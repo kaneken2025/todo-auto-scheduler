@@ -11,12 +11,12 @@ const SCOPES = [
 
 let tokenClient: any = null;
 
-export function initTokenClient(callback: (token: string) => void) {
+export function initTokenClient(callback: (token: string) => void): string | null {
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   
   if (!clientId || clientId === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
     console.error('Google Client ID not configured');
-    return;
+    return 'Google Client IDが設定されていません。.env.localファイルにVITE_GOOGLE_CLIENT_IDを設定してください。';
   }
 
   if (window.google && window.google.accounts) {
@@ -29,14 +29,19 @@ export function initTokenClient(callback: (token: string) => void) {
         }
       },
     });
+    return null;
   }
+  
+  return 'Google Identity Servicesの読み込みに失敗しました。';
 }
 
-export function requestAccessToken() {
+export function requestAccessToken(): string | null {
   if (tokenClient) {
     tokenClient.requestAccessToken();
+    return null;
   } else {
     console.error('Token client not initialized');
+    return 'Google認証が初期化されていません。Google Client IDを設定してください。';
   }
 }
 

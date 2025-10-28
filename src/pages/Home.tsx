@@ -25,10 +25,13 @@ export default function Home() {
 
   useEffect(() => {
     const initAuth = () => {
-      initTokenClient((token: string) => {
+      const error = initTokenClient((token: string) => {
         setAccessToken(token);
         handlePostAuth(token);
       });
+      if (error) {
+        setError(error);
+      }
     };
 
     if (window.google) {
@@ -82,7 +85,10 @@ export default function Home() {
 
   const handleSignIn = () => {
     setError(null);
-    requestAccessToken();
+    const error = requestAccessToken();
+    if (error) {
+      setError(error);
+    }
   };
 
   const handleAddTask = () => {
@@ -151,7 +157,7 @@ export default function Home() {
               Google カレンダーと連携してタスクを自動配置します
             </Alert>
             <Button variant="contained" onClick={handleSignIn}>
-              Google でサインイン
+              Googleでサインイン
             </Button>
           </Box>
           {error && (
